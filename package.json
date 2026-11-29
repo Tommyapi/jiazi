@@ -1,0 +1,12 @@
+{
+  "name": "jiazi",
+  "version": "0.1.0",
+  "description": "The 60 Chinese sexagenary (Jiazi) pillars with English names (Yin Fire Rabbit), Na Yin, and an exact day-pillar calculator. Zero dependencies.",
+  "type": "module",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "files": ["index.js", "index.d.ts", "jiazi.json"],
+  "scripts": { "test": "node --test" },
+  "keywords": ["bazi", "four-pillars", "chinese-astrology", "sexagenary-cycle", "ganzhi", "jiazi", "day-master", "chinese-zodiac"],
+  "license": "MIT"
+}
