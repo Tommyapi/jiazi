@@ -44,7 +44,7 @@ Because `yearPillar(n)` follows classical Four Pillars astronomy (`λ_sun = 315.
 | 2026 | `2026-02-04 04:02` | `2026-02-17` | Feb 4 04:02 – Feb 16 | `Bing-Wu` (Yang Fire Horse), not Snake |
 | 2027 | `2027-02-04 09:46` | `2027-02-06` | Feb 4 09:46 – Feb 5 | `Ding-Wei` (Yin Fire Goat), not Horse |
 
-- **Documentation & Reference Page**: [tommyapi.github.io/jiazi](https://tommyapi.github.io/jiazi/)
+- **Astronomical Reference Gist (1960–2027)**: [Li Chun & True Solar Time Reference](https://gist.github.com/Tommyapi/0fe6328cfcc0fffd657800a121cf8592)
 - **Full 1960–2027 Birth-Year & Li Chun Table**: [yinyangcode.com/birth-year](https://yinyangcode.com/birth-year/?utm_source=github&utm_medium=jiazi_readme&utm_campaign=jiazi_020)
 - **Live 34,254-City True Solar Time Calculator**: [yinyangcode.com](https://yinyangcode.com/?utm_source=github&utm_medium=jiazi_readme&utm_campaign=jiazi_020)
 - **2027 BaZi Calculators Technical Comparison**: [Best BaZi Calculators & Readings Compared](https://yinyangcode.com/compare/best-bazi-calculators-and-readings/?utm_source=github&utm_medium=jiazi_readme&utm_campaign=jiazi_020)
