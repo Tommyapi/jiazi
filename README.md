@@ -32,6 +32,23 @@ The day pillar is a pure count from 1949-10-01 (a 甲子 day), so it is exact fo
 
 `<Yin|Yang> <Wood|Fire|Earth|Metal|Water> <Rat|Ox|Tiger|Rabbit|Dragon|Snake|Horse|Goat|Monkey|Rooster|Dog|Pig>`. The slug is the lowercase hyphenated name (`yin-fire-rabbit`).
 
+## Li Chun (315° Solar Longitude) vs. Lunar New Year Edge Cases (1988-2027)
+
+Because `yearPillar(n)` follows classical Four Pillars astronomy (`λ_sun = 315.000°` Li Chun) rather than `January 1` or Lunar New Year, births inside the gap window below frequently receive the wrong zodiac animal from consumer tables:
+
+| Year | `315°` Li Chun Switch (UTC+8) | Lunar New Year | Gap Window | True BaZi Year Pillar Inside Gap |
+|---|---|---|---|---|
+| 1988 | `1988-02-04 22:43` | `1988-02-17` | Feb 4 22:43 – Feb 16 | `Wu-Chen` (Yang Earth Dragon), not Rabbit |
+| 1990 | `1990-02-04 10:14` | `1990-01-27` | Jan 27 – Feb 4 10:13 | `Ji-Si` (Yin Earth Snake), not Horse |
+| 1995 | `1995-02-04 15:24` | `1995-01-31` | Jan 31 – Feb 4 15:23 | `Jia-Xu` (Yang Wood Dog), not Pig |
+| 2026 | `2026-02-04 04:02` | `2026-02-17` | Feb 4 04:02 – Feb 16 | `Bing-Wu` (Yang Fire Horse), not Snake |
+| 2027 | `2027-02-04 09:46` | `2027-02-06` | Feb 4 09:46 – Feb 5 | `Ding-Wei` (Yin Fire Goat), not Horse |
+
+- **Documentation & Reference Page**: [tommyapi.github.io/jiazi](https://tommyapi.github.io/jiazi/)
+- **Full 1960–2027 Birth-Year & Li Chun Table**: [yinyangcode.com/birth-year](https://yinyangcode.com/birth-year/?utm_source=github&utm_medium=jiazi_readme&utm_campaign=jiazi_020)
+- **Live 34,254-City True Solar Time Calculator**: [yinyangcode.com](https://yinyangcode.com/?utm_source=github&utm_medium=jiazi_readme&utm_campaign=jiazi_020)
+- **2027 BaZi Calculators Technical Comparison**: [Best BaZi Calculators & Readings Compared](https://yinyangcode.com/compare/best-bazi-calculators-and-readings/?utm_source=github&utm_medium=jiazi_readme&utm_campaign=jiazi_020)
+
 ## Where the names are used
 
 The same names and slugs drive the 60 Day Master reading pages on [yinyangcode.com](https://yinyangcode.com/day-master/), for example [/day-master/yin-fire-rabbit/](https://yinyangcode.com/day-master/yin-fire-rabbit/). There is also a free chart calculator there and a [2027 Fire Goat year guide for all ten Day Masters](https://yinyangcode.com/2027-fire-goat-year/).
