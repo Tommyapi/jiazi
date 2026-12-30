@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>jiazi (v0.2.0) — 60 Chinese Sexagenary Pillars, Li Chun Boundaries &amp; True Solar Time Reference</title>
+  <meta name="description" content="Zero-dependency TypeScript/JavaScript library for the 60 Chinese Sexagenary (Jiazi) BaZi pillars with English names, Na Yin elements, exact day-pillar math, 1960-2027 Li Chun boundaries, and 34,254-city True Solar Time reference." />
+  <link rel="canonical" href="https://tommyapi.github.io/jiazi/" />
+  <meta property="og:title" content="jiazi — 60 Chinese Sexagenary BaZi Pillars &amp; True Solar Time Reference" />
+  <meta property="og:description" content="Zero-dependency TypeScript/JS package for all 60 Jiazi pillars, Na Yin elements, exact day-pillar calculation, and 315-degree Li Chun solar boundaries." />
+  <meta property="og:url" content="https://tommyapi.github.io/jiazi/" />
+  <meta property="og:type" content="website" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "jiazi",
+        "version": "0.2.0",
+        "programmingLanguage": ["JavaScript", "TypeScript"],
+        "codeRepository": "https://github.com/Tommyapi/jiazi",
+        "license": "https://opensource.org/licenses/MIT",
+        "dateModified": "2026-12-31",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "YinYangCode",
+          "url": "https://yinyangcode.com/"
+        },
+        "description": "Zero-dependency data table and exact day-pillar calculator for the 60 Chinese sexagenary (Jiazi) Four Pillars with idiomatic English names, pinyin, slugs, and Na Yin five-element tones."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "When does the Chinese zodiac and BaZi year pillar change?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In classical Four Pillars (BaZi) astronomy, the year pillar changes at the exact solar instant of Li Chun (315.000 degrees solar ecliptic longitude, around February 3-5), not on January 1 and not on Lunar New Year."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why is True Solar Time required for the BaZi Hour Pillar?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Standard time zones group vast regions onto one meridian (such as 120E for UTC+8). Cities west or east of that meridian diverge from local solar noon by 30 to 130+ minutes, which frequently shifts the 2-hour BaZi Hour Pillar and late-Zi Day Master."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0c0a07;
+      --card: #16120d;
+      --border: rgba(217, 169, 89, 0.24);
+      --text: #f5efe4;
+      --muted: #bfb39d;
+      --gold: #e5b869;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Georgia, sans-serif;
+      background: radial-gradient(circle at 25% 0%, #261d10 0%, var(--bg) 58%);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    main { max-width: 960px; margin: 0 auto; padding: 56px 24px 80px; }
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(229, 184, 105, 0.08);
+    }
+    h1 { font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1.15; margin: 16px 0 14px; }
+    h2 { font-size: 1.45rem; margin-top: 44px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    p, li { color: var(--muted); }
+    strong { color: var(--text); }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin: 26px 0 32px; }
+    .btn {
+      display: inline-block;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid var(--border);
+    }
+    .btn-primary { background: linear-gradient(135deg, #d4a04a, #a87624); color: #120d06; border: none; }
+    .btn-secondary { background: var(--card); color: var(--text); }
+    pre {
+      background: #080604;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      overflow-x: auto;
+      color: #f5deb3;
+      font-size: 0.9rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 18px 0 28px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid rgba(229, 184, 105, 0.14);
+      font-size: 0.93rem;
+    }
+    th { background: rgba(212, 160, 74, 0.16); color: #fff; }
+    td { color: var(--muted); }
+    .footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 0.88rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main>
+    <span class="eyebrow">MIT Open Source · Zero Dependencies · Updated 2026-12-31</span>
+    <h1>jiazi: 60 Chinese Sexagenary Pillars, Li Chun &amp; True Solar Time Reference</h1>
+    <p><strong>jiazi</strong> maps all 60 Chinese sexagenary pillars (<code>甲子</code> through <code>癸亥</code>) to idiomatic English names (such as <em>Yin Fire Rabbit</em> or <em>Yang Water Dragon</em>), Pinyin, URL slugs, Na Yin five-element tones, and exact Gregorian day-pillar calculations verified across 4,000 dates from 1900 to 2099.</p>
+
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://yinyangcode.com/?utm_source=github_pages&amp;utm_medium=docs&amp;utm_campaign=jiazi_oss">Cast 34,254-City True Solar BaZi Chart</a>
+      <a class="btn btn-secondary" href="https://yinyangcode.com/birth-year/?utm_source=github_pages&amp;utm_medium=docs&amp;utm_campaign=jiazi_oss">1960–2027 Li Chun Boundary Table</a>
+      <a class="btn btn-secondary" href="https://yinyangcode.com/compare/best-bazi-calculators-and-readings/?utm_source=github_pages&amp;utm_medium=docs&amp;utm_campaign=jiazi_oss">2027 BaZi Calculators Comparison</a>
+      <a class="btn btn-secondary" href="https://yinyangcode.com/2027-fire-goat-year/?utm_source=github_pages&amp;utm_medium=docs&amp;utm_campaign=jiazi_oss">2027 Fire Goat Forecast</a>
+      <a class="btn btn-secondary" href="https://github.com/Tommyapi/jiazi">GitHub Repository</a>
+    </div>
+
+    <h2>Quick Start (ESM / TypeScript / JSON)</h2>
+    <pre><code>import { dayPillar, yearPillar, lookup, JIAZI } from 'jiazi';
+
+dayPillar(2027, 2, 6);
+// { zh: '丙辰', pinyin: 'Bing-Chen', name: 'Yang Fire Dragon',
+//   slug: 'yang-fire-dragon', nayin: { zh: '沙中土', en: 'Sand Earth' } }
+
+yearPillar(2027).name;      // 'Yin Fire Goat' (Ding-Wei, starts at Li Chun 2027-02-04 09:46 CST)
+lookup('Ding-Mao').name;    // 'Yin Fire Rabbit'
+dayPillar(2027, 2, 6, { lateZi: true, hour: 23 });</code></pre>
+
+    <h2>Why Li Chun (315° Solar Longitude) Differs from Lunar New Year</h2>
+    <p>Four Pillars astronomy switches the Year Pillar at <strong>Li Chun</strong> (<code>λ_sun = 315.000°</code>), whereas popular zodiac pages switch on January 1 or Lunar New Year:</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Year</th>
+          <th>315° Li Chun Switch (UTC+8)</th>
+          <th>Lunar New Year</th>
+          <th>Misclassified Birth Window</th>
+          <th>True BaZi Year Pillar in Window</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1988</strong></td>
+          <td>1988-02-04 22:43</td>
+          <td>1988-02-17</td>
+          <td>Feb 4 22:43 to Feb 16</td>
+          <td><code>Wu-Chen</code> (Yang Earth Dragon), not Rabbit</td>
+        </tr>
+        <tr>
+          <td><strong>1990</strong></td>
+          <td>1990-02-04 10:14</td>
+          <td>1990-01-27</td>
+          <td>Jan 27 to Feb 4 10:13</td>
+          <td><code>Ji-Si</code> (Yin Earth Snake), not Horse</td>
+        </tr>
+        <tr>
+          <td><strong>1995</strong></td>
+          <td>1995-02-04 15:24</td>
+          <td>1995-01-31</td>
+          <td>Jan 31 to Feb 4 15:23</td>
+          <td><code>Jia-Xu</code> (Yang Wood Dog), not Pig</td>
+        </tr>
+        <tr>
+          <td><strong>2026</strong></td>
+          <td>2026-02-04 04:02</td>
+          <td>2026-02-17</td>
+          <td>Feb 4 04:02 to Feb 16</td>
+          <td><code>Bing-Wu</code> (Yang Fire Horse), not Snake</td>
+        </tr>
+        <tr>
+          <td><strong>2027</strong></td>
+          <td>2027-02-04 09:46</td>
+          <td>2027-02-06</td>
+          <td>Feb 4 09:46 to Feb 5</td>
+          <td><code>Ding-Wei</code> (Yin Fire Goat), not Horse</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Full Four Pillars + 34,254-City True Solar Time Engine</h2>
+    <p><code>jiazi</code> intentionally stays a tiny zero-dependency data &amp; day-pillar module. For minute-exact solar terms, Equation of Time + longitude True Solar Time across 34,254 global cities (English, Pinyin &amp; Chinese lookup), honest 3-pillar unknown-hour handling, and 60 Day Master profiles, use <a href="https://yinyangcode.com/?utm_source=github_pages&amp;utm_medium=docs&amp;utm_campaign=jiazi_oss">YinYangCode.com</a> (free chart + <a href="https://yinyangcode.com/sample/?utm_source=github_pages&amp;utm_medium=docs&amp;utm_campaign=jiazi_oss">12-chapter complete reading dossier</a>).</p>
+
+    <div class="footer">
+      Open-sourced by <a href="https://yinyangcode.com/">YinYangCode</a> · Browse all <a href="https://yinyangcode.com/day-master/?utm_source=github_pages&amp;utm_medium=footer&amp;utm_campaign=jiazi_oss">60 Day Master Profiles</a> · MIT License.
+    </div>
+  </main>
+</body>
+</html>
