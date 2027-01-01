@@ -2,6 +2,12 @@
 
 The 60 Chinese sexagenary pillars (甲子 to 癸亥) with English names, pinyin, Na Yin and an exact day-pillar calculator. One file, zero dependencies, MIT.
 
+Same Dragon year. Same day pillar?
+
+Try 21 and 22 November 1988 at noon in Beijing. Both dates fall in the Year of the Dragon. Move forward one day and the day pillar changes from Yang Metal Dragon to Yin Metal Snake. A year-sign pairing misses that difference.
+
+I built YinYangCode. The [sample relationship chapter](https://yinyangcode.com/sample/?utm_source=github&utm_medium=readme&utm_campaign=pair_chapter#ch-07) shows how a traditional reading discusses partnership for one person. You can also [read the career example](https://yinyangcode.com/sample/?utm_source=github&utm_medium=readme&utm_campaign=career_chapter#ch-06) or [calculate your own chart free](https://yinyangcode.com/?utm_source=github&utm_medium=readme&utm_campaign=pair_cast#chart). The optional paid reading covers one chart. It does not score a couple.
+
 Most BaZi / Four Pillars libraries hand you hanzi and leave naming to you. English-language writing about Chinese astrology uses names like **Yin Fire Rabbit** (丁卯, Ding-Mao) or **Yang Water Dragon** (壬辰, Ren-Chen). This package gives you that table as data plus a lookup.
 
 ```js
